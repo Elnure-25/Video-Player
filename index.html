@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 p-5">
+
+    <div class="w-full max-w-xl relative z-10 rounded-xl shadow-2xl">
+
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-t-xl p-6 sm:p-10 space-y-8">
+
+            <div class="flex items-center space-x-4">
+
+                <img
+                    id="albumImage"
+                    src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300"
+                    alt="Album Cover"
+                    class="w-24 h-24 object-cover rounded-xl shadow-md"
+                >
+
+                <div class="min-w-0 flex-auto space-y-2">
+
+                    <p class="text-cyan-500 text-sm font-semibold">
+                        NOW PLAYING
+                    </p>
+
+                    <h2 id="songName" class="text-slate-900 dark:text-white text-xl font-bold truncate">
+                        No song selected
+                    </h2>
+
+                    <p id="artistName" class="text-slate-500 dark:text-slate-400 text-sm">
+                        Choose your music
+                    </p>
+
+                </div>
+
+                <button id="favoriteBtn" class="text-slate-400 hover:text-red-500 text-xl">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-3">
+
+                <input
+                    type="range"
+                    id="progress"
+                    min="0"
+                    max="100"
+                    value="0"
+                    class="w-full accent-cyan-500 cursor-pointer"
+                >
+
+                <div class="flex justify-between text-sm font-medium text-slate-500 dark:text-slate-400">
+
+                    <span id="currentTime">00:00</span>
+
+                    <span id="duration">00:00</span>
+
+                </div>
+
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center justify-between">
+
+                <button id="shuffleBtn" class="text-slate-500 hover:text-cyan-500 text-lg">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+
+                <button id="prevBtn" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 text-xl">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+
+                <button id="backwardBtn" class="text-slate-500 hover:text-cyan-500 text-lg">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="text-xs">10</span>
+                </button>
+
+                <button
+                    id="playBtn"
+                    class="bg-cyan-500 hover:bg-cyan-600 text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center text-2xl transition"
+                >
+                    <i class="fa-solid fa-play"></i>
+                </button>
+
+                <button id="forwardBtn" class="text-slate-500 hover:text-cyan-500 text-lg">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span class="text-xs">10</span>
+                </button>
+
+                <button id="nextBtn" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 text-xl">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+
+                <button id="repeatBtn" class="text-slate-500 hover:text-cyan-500 text-lg">
+                    <i class="fa-solid fa-repeat"></i>
+                </button>
+
+            </div>
+
+            <!-- Volume and Speed -->
+            <div class="flex items-center justify-between gap-5">
+
+                <div class="flex items-center gap-3 flex-1">
+
+                    <i class="fa-solid fa-volume-high text-slate-500"></i>
+
+                    <input
+                        type="range"
+                        id="volume"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="1"
+                        class="w-full accent-cyan-500 cursor-pointer"
+                    >
+
+                </div>
+
+                <button
+                    id="speedBtn"
+                    class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-white text-sm font-bold"
+                >
+                    1x
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Playlist -->
+        <div class="bg-slate-50 dark:bg-slate-700 rounded-b-xl p-6 space-y-4">
+
+            <div class="flex justify-between items-center">
+
+                <h3 class="font-bold text-slate-800 dark:text-white text-lg">
+                    My Playlist
+                </h3>
+
+                <label
+                    for="musicFiles"
+                    class="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg cursor-pointer text-sm font-semibold"
+                >
+                    <i class="fa-solid fa-plus mr-1"></i>
+                    Add Music
+                </label>
+
+                <input
+                    type="file"
+                    id="musicFiles"
+                    accept="audio/*"
+                    multiple
+                    class="hidden"
+                >
+
+            </div>
+
+            <ul id="playlist" class="space-y-2 text-slate-700 dark:text-slate-200">
+                <li class="text-sm text-slate-500 dark:text-slate-300">
+                    Choose music files to start...
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <audio id="audio"></audio>
+
+   <script src="/app.js"></script>
+</body>
+</html>
